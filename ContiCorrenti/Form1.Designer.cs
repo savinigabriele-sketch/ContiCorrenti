@@ -105,40 +105,40 @@
             // lbl_nomi
             // 
             this.lbl_nomi.AutoSize = true;
-            this.lbl_nomi.Font = new System.Drawing.Font("Myriad Arabic", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lbl_nomi.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold);
             this.lbl_nomi.Location = new System.Drawing.Point(140, 70);
             this.lbl_nomi.Name = "lbl_nomi";
-            this.lbl_nomi.Size = new System.Drawing.Size(56, 28);
+            this.lbl_nomi.Size = new System.Drawing.Size(75, 24);
             this.lbl_nomi.TabIndex = 4;
             this.lbl_nomi.Text = "NOMI[]";
             // 
             // lbl_numeriConto
             // 
             this.lbl_numeriConto.AutoSize = true;
-            this.lbl_numeriConto.Font = new System.Drawing.Font("Myriad Arabic", 14.25F, System.Drawing.FontStyle.Bold);
+            this.lbl_numeriConto.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold);
             this.lbl_numeriConto.Location = new System.Drawing.Point(364, 70);
             this.lbl_numeriConto.Name = "lbl_numeriConto";
-            this.lbl_numeriConto.Size = new System.Drawing.Size(117, 28);
+            this.lbl_numeriConto.Size = new System.Drawing.Size(181, 24);
             this.lbl_numeriConto.TabIndex = 5;
             this.lbl_numeriConto.Text = "NUMERI CONTO[]";
             // 
             // lbl_saldi
             // 
             this.lbl_saldi.AutoSize = true;
-            this.lbl_saldi.Font = new System.Drawing.Font("Myriad Arabic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_saldi.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_saldi.Location = new System.Drawing.Point(653, 70);
             this.lbl_saldi.Name = "lbl_saldi";
-            this.lbl_saldi.Size = new System.Drawing.Size(64, 28);
+            this.lbl_saldi.Size = new System.Drawing.Size(90, 24);
             this.lbl_saldi.TabIndex = 6;
             this.lbl_saldi.Text = "SALDO[]";
             // 
             // lbl_titolo
             // 
             this.lbl_titolo.AutoSize = true;
-            this.lbl_titolo.Font = new System.Drawing.Font("Myriad Arabic", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_titolo.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_titolo.Location = new System.Drawing.Point(349, 9);
             this.lbl_titolo.Name = "lbl_titolo";
-            this.lbl_titolo.Size = new System.Drawing.Size(211, 54);
+            this.lbl_titolo.Size = new System.Drawing.Size(321, 42);
             this.lbl_titolo.TabIndex = 7;
             this.lbl_titolo.Text = "CONTI BANCARI";
             // 
@@ -192,27 +192,29 @@
             // 
             // btn_punto1
             // 
-            this.btn_punto1.Location = new System.Drawing.Point(12, 398);
+            this.btn_punto1.Location = new System.Drawing.Point(12, 391);
             this.btn_punto1.Name = "btn_punto1";
-            this.btn_punto1.Size = new System.Drawing.Size(140, 52);
+            this.btn_punto1.Size = new System.Drawing.Size(140, 66);
             this.btn_punto1.TabIndex = 16;
             this.btn_punto1.Text = "Clicca per visualizzare nome e saldo";
             this.btn_punto1.UseVisualStyleBackColor = true;
+            this.btn_punto1.Click += new System.EventHandler(this.btn_punto1_Click);
             // 
             // btn_punto2
             // 
-            this.btn_punto2.Location = new System.Drawing.Point(205, 391);
+            this.btn_punto2.Location = new System.Drawing.Point(202, 391);
             this.btn_punto2.Name = "btn_punto2";
             this.btn_punto2.Size = new System.Drawing.Size(116, 66);
             this.btn_punto2.TabIndex = 17;
             this.btn_punto2.Text = "Clicca per visualizzare saldo e numero del conto";
             this.btn_punto2.UseVisualStyleBackColor = true;
+            this.btn_punto2.Click += new System.EventHandler(this.btn_punto2_Click);
             // 
             // btn_punto3
             // 
             this.btn_punto3.Location = new System.Drawing.Point(351, 364);
             this.btn_punto3.Name = "btn_punto3";
-            this.btn_punto3.Size = new System.Drawing.Size(107, 52);
+            this.btn_punto3.Size = new System.Drawing.Size(107, 70);
             this.btn_punto3.TabIndex = 18;
             this.btn_punto3.Text = "Clicca per visualizzare chi ha il conto in rosso";
             this.btn_punto3.UseVisualStyleBackColor = true;
@@ -228,18 +230,18 @@
             // 
             // btn_punto5
             // 
-            this.btn_punto5.Location = new System.Drawing.Point(626, 340);
+            this.btn_punto5.Location = new System.Drawing.Point(626, 364);
             this.btn_punto5.Name = "btn_punto5";
-            this.btn_punto5.Size = new System.Drawing.Size(114, 48);
+            this.btn_punto5.Size = new System.Drawing.Size(114, 72);
             this.btn_punto5.TabIndex = 20;
             this.btn_punto5.Text = "Clicca per visualizzare la media dei saldi";
             this.btn_punto5.UseVisualStyleBackColor = true;
             // 
             // btn_punto6
             // 
-            this.btn_punto6.Location = new System.Drawing.Point(787, 340);
+            this.btn_punto6.Location = new System.Drawing.Point(790, 364);
             this.btn_punto6.Name = "btn_punto6";
-            this.btn_punto6.Size = new System.Drawing.Size(133, 53);
+            this.btn_punto6.Size = new System.Drawing.Size(133, 70);
             this.btn_punto6.TabIndex = 21;
             this.btn_punto6.Text = "Clicca per visualizzare i saldi in ordine crescente";
             this.btn_punto6.UseVisualStyleBackColor = true;
@@ -346,7 +348,7 @@
             // 
             // txt_punto2
             // 
-            this.txt_punto2.Location = new System.Drawing.Point(208, 365);
+            this.txt_punto2.Location = new System.Drawing.Point(205, 361);
             this.txt_punto2.Name = "txt_punto2";
             this.txt_punto2.Size = new System.Drawing.Size(100, 20);
             this.txt_punto2.TabIndex = 37;
@@ -363,7 +365,7 @@
             // lbl_risultato3
             // 
             this.lbl_risultato3.AutoSize = true;
-            this.lbl_risultato3.Location = new System.Drawing.Point(348, 437);
+            this.lbl_risultato3.Location = new System.Drawing.Point(353, 453);
             this.lbl_risultato3.Name = "lbl_risultato3";
             this.lbl_risultato3.Size = new System.Drawing.Size(51, 13);
             this.lbl_risultato3.TabIndex = 43;
@@ -381,7 +383,7 @@
             // lbl_risultato5
             // 
             this.lbl_risultato5.AutoSize = true;
-            this.lbl_risultato5.Location = new System.Drawing.Point(623, 423);
+            this.lbl_risultato5.Location = new System.Drawing.Point(623, 453);
             this.lbl_risultato5.Name = "lbl_risultato5";
             this.lbl_risultato5.Size = new System.Drawing.Size(63, 13);
             this.lbl_risultato5.TabIndex = 45;
@@ -390,7 +392,7 @@
             // lbl_risultato6
             // 
             this.lbl_risultato6.AutoSize = true;
-            this.lbl_risultato6.Location = new System.Drawing.Point(787, 423);
+            this.lbl_risultato6.Location = new System.Drawing.Point(787, 453);
             this.lbl_risultato6.Name = "lbl_risultato6";
             this.lbl_risultato6.Size = new System.Drawing.Size(132, 13);
             this.lbl_risultato6.TabIndex = 46;
