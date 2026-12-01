@@ -68,23 +68,94 @@ namespace ContiCorrenti
             if (trovato == false)
             {
                 MessageBox.Show("Numero di conto inesistente!");
+                txt_punto1.Clear();
             }
+            txt_punto1.Clear();
 
         }
 
         private void btn_punto2_Click(object sender, EventArgs e)
         {
-            int nome = Convert.ToInt32(txt_punto2.Text);
+            string nomeCliente = txt_punto2.Text;
+
             bool trovato = false;
 
-            for (int i = 0; i < nome.Length; i ++ )
-            { 
-                if (txt_punto2 = nome[i])
+            for (int i = 0; i < nome.Length; i++)
+            {
+                if (nomeCliente == nome[i])
                 {
                     lbl_risultato2.Text = numeroConto[i] + ", " + saldo[i];
                     trovato = true;
                 }
             }
+
+            if (trovato == false)
+            {
+                MessageBox.Show("Cliente inesistente!");
+                txt_punto2.Clear();
+            }
+            txt_punto2.Clear();
+        }
+
+        private void btn_punto3_Click(object sender, EventArgs e)
+        {
+            lbl_risultato3.Text = "Proprietari di conti in rosso:\n";
+            bool trovato = false;
+
+            for (int i = 0; i < saldo.Length; i++)
+            {
+                if (saldo[i] < 0)
+                {
+                    lbl_risultato3.Text += nome[i] + "\n";
+                    trovato = true;
+                }
+            }
+            if (trovato == false)
+            {
+
+                MessageBox.Show("Non ci sono propietari di conti in rosso");
+
+            }
+        }
+
+        private void btn_punto4_Click(object sender, EventArgs e)
+        {
+            string contestatarioMax = "";
+            int saldoMassimo = 0;
+
+            for (int i = 0; i < saldo.Length; i++)
+            {
+                if (i == 0)
+                {
+                    saldoMassimo = saldo[i];
+                    contestatarioMax = nome[i];
+                }
+                else if (saldo[i] > saldoMassimo)
+                {
+                    saldoMassimo = saldo[i];
+                    contestatarioMax = nome[i];
+                }
+            }
+
+            lbl__risultato4.Text = "Il contestatario con il saldo massimo è \n" + contestatarioMax;
+        }
+
+        private void btn_punto5_Click(object sender, EventArgs e)
+        {
+            double somma = 0;
+
+            for (int i = 0; i < saldo.Length; i++)
+            {
+                somma += saldo[i];
+            }
+
+            double media = somma / saldo.Length;
+
+            lbl_risultato5.Text = "Media saldi:\n" + media;
+        }
+
+        private void btn_punto6_Click(object sender, EventArgs e)
+        {
 
         }
     }
