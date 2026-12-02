@@ -60,8 +60,10 @@ namespace ContiCorrenti
             {
                 if (numero == numeroConto[i])
                 {
+                
                     lbl_risultato1.Text = nome[i] + ", " + saldo[i];
                     trovato = true;
+                
                 }
             }
 
@@ -137,19 +139,19 @@ namespace ContiCorrenti
                 }
             }
 
-            lbl__risultato4.Text = "Il contestatario con il saldo massimo è \n" + contestatarioMax;
+            lbl__risultato4.Text = "Propietario saldo massimmo \n" + contestatarioMax;
         }
 
         private void btn_punto5_Click(object sender, EventArgs e)
         {
-            double somma = 0;
+            int somma = 0;
 
             for (int i = 0; i < saldo.Length; i++)
             {
                 somma += saldo[i];
             }
 
-            double media = somma / saldo.Length;
+            float media = somma / saldo.Length;
 
             lbl_risultato5.Text = "Media saldi:\n" + media;
         }
@@ -157,7 +159,32 @@ namespace ContiCorrenti
         private void btn_punto6_Click(object sender, EventArgs e)
         {
 
+            int[] ordineSaldi = new int[saldo.Length];
+            string[] ordineCognomi = new string[nome.Length];
+            int saldoMinimo = 0;
+            int i;
+            for (i = 0; i < saldo.Length; i++)
+            {
+                for (int j = 0; j < saldo.Length; i ++) 
+                { 
+                
+
+                
+                }
+            }
+            if (saldo[i] < saldoMinimo)
+            {
+
+                saldoMinimo = saldo[i];
+                //ordineSaldi[i] = saldoMinimo; 
+
+            }
+
+            lbl_risultato6.Text = "L'ordine crescente dei saldi è \n" + ordineSaldi + "\n";
+       
         }
+   
     }
+
 }
 
