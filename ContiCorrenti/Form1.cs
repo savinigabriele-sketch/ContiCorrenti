@@ -33,16 +33,17 @@ namespace ContiCorrenti
         public Form1()
         {
             InitializeComponent();
-        }       
+        }
 
         private void btn_invioDati_Click_1(object sender, EventArgs e)
         {
 
             for (int i = 0; i < nome.Length; i++)
             {
-                lst_nomi.Items.Add(nome[i]);
-                lst_nConto.Items.Add(numeroConto[i]);
-                lst_Saldo.Items.Add(saldo[i]);
+               
+                lst_nomi.Items.Add((i + 1) + ". " + nome[i]);
+                lst_nConto.Items.Add((i + 1) + ". " + numeroConto[i]);
+                lst_Saldo.Items.Add((i + 1) + ". " + saldo[i]);
 
             }
 
@@ -50,7 +51,7 @@ namespace ContiCorrenti
 
         private void btn_punto1_Click(object sender, EventArgs e)
         {
-           
+
 
             int numero = Convert.ToInt32(txt_punto1.Text);
 
@@ -60,10 +61,10 @@ namespace ContiCorrenti
             {
                 if (numero == numeroConto[i])
                 {
-                
+
                     lbl_risultato1.Text = nome[i] + ", " + saldo[i];
                     trovato = true;
-                
+
                 }
             }
 
@@ -159,31 +160,66 @@ namespace ContiCorrenti
         private void btn_punto6_Click(object sender, EventArgs e)
         {
 
-            int[] ordineSaldi = new int[saldo.Length];
-            string[] ordineCognomi = new string[nome.Length];
-            int saldoMinimo = 0;
-            int i;
-            for (i = 0; i < saldo.Length; i++)
-            {
-                for (int j = 0; j < saldo.Length; i ++) 
-                { 
-                
 
-                
+
+        }
+
+        private void btn_modificaDati_Click(object sender, EventArgs e)
+        {
+            if (txt_inserisciNome.Text == "" ||
+            txt_nomeInserito.Text == "" ||
+            txt_inserisciNumeroConto.Text == "" ||
+            txt_numeroContoInserito.Text == "" ||
+            txt_inserisciSaldo.Text == "" ||
+            txt_saldoInserito.Text == "")
+            {
+                MessageBox.Show("Compila tutti i campi prima di procedere!");
+            }
+            int posizione = -1;
+
+            for (int i = 0; i < nome.Length; i++)
+            {
+                if (nome[i] == txt_inserisciNome.Text ||
+                    numeroConto[i].ToString() == txt_inserisciNumeroConto.Text ||
+                    saldo[i].ToString() == txt_inserisciSaldo.Text)
+                {
+                    posizione = i;
                 }
             }
-            if (saldo[i] < saldoMinimo)
+
+            if (posizione != -1)
             {
+                if (txt_nomeInserito.Text != "")
+                {
+                    nome[posizione] = txt_nomeInserito.Text;
+                }
 
-                saldoMinimo = saldo[i];
-                //ordineSaldi[i] = saldoMinimo; 
+                if (txt_numeroContoInserito.Text != "")
+                {
+                    numeroConto[posizione] = Convert.ToInt32(txt_numeroContoInserito.Text);
+                }
 
+                if (txt_saldoInserito.Text != "")
+                {
+                    saldo[posizione] = Convert.ToInt32(txt_saldoInserito.Text);
+                }
+
+                lst_nomi.Items.Clear();
+                lst_nConto.Items.Clear();
+                lst_Saldo.Items.Clear();
+
+                for (int i = 0; i < nome.Length; i++)
+                {
+                    lst_nomi.Items.Add(nome[i]);
+                    lst_nConto.Items.Add(numeroConto[i].ToString("D5"));
+                    lst_Saldo.Items.Add(saldo[i]);
+                }
             }
-
-            lbl_risultato6.Text = "L'ordine crescente dei saldi è \n" + ordineSaldi + "\n";
-       
+            else
+            {
+                MessageBox.Show("Cliente non trovato!");
+            }
         }
-   
     }
 
 }
