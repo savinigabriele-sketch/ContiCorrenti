@@ -60,11 +60,11 @@
             this.lbl_risultato5 = new System.Windows.Forms.Label();
             this.lbl_risultato6 = new System.Windows.Forms.Label();
             this.btn_modficaDati = new System.Windows.Forms.Button();
-            this.txt_inserisciNumeroConto = new System.Windows.Forms.TextBox();
-            this.txt_inserisciSaldo = new System.Windows.Forms.TextBox();
+            this.txt_posizioneNumeroConto = new System.Windows.Forms.TextBox();
+            this.txt_posizioneSaldo = new System.Windows.Forms.TextBox();
             this.lbl_inserisciNumeroConto = new System.Windows.Forms.Label();
             this.lbl_inserisciSaldo = new System.Windows.Forms.Label();
-            this.txt_inserisciNome = new System.Windows.Forms.TextBox();
+            this.txt_posizioneNome = new System.Windows.Forms.TextBox();
             this.lbl_inserisciNome = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.txt_nomeInserito = new System.Windows.Forms.TextBox();
@@ -402,22 +402,23 @@
             this.btn_modficaDati.TabIndex = 47;
             this.btn_modficaDati.Text = "MODIFICA DATI";
             this.btn_modficaDati.UseVisualStyleBackColor = false;
+            this.btn_modficaDati.Click += new System.EventHandler(this.btn_modficaDati_Click);
             // 
-            // txt_inserisciNumeroConto
+            // txt_posizioneNumeroConto
             // 
-            this.txt_inserisciNumeroConto.BackColor = System.Drawing.Color.SkyBlue;
-            this.txt_inserisciNumeroConto.Location = new System.Drawing.Point(518, 222);
-            this.txt_inserisciNumeroConto.Name = "txt_inserisciNumeroConto";
-            this.txt_inserisciNumeroConto.Size = new System.Drawing.Size(61, 20);
-            this.txt_inserisciNumeroConto.TabIndex = 49;
+            this.txt_posizioneNumeroConto.BackColor = System.Drawing.Color.SkyBlue;
+            this.txt_posizioneNumeroConto.Location = new System.Drawing.Point(518, 222);
+            this.txt_posizioneNumeroConto.Name = "txt_posizioneNumeroConto";
+            this.txt_posizioneNumeroConto.Size = new System.Drawing.Size(61, 20);
+            this.txt_posizioneNumeroConto.TabIndex = 49;
             // 
-            // txt_inserisciSaldo
+            // txt_posizioneSaldo
             // 
-            this.txt_inserisciSaldo.BackColor = System.Drawing.Color.SkyBlue;
-            this.txt_inserisciSaldo.Location = new System.Drawing.Point(833, 223);
-            this.txt_inserisciSaldo.Name = "txt_inserisciSaldo";
-            this.txt_inserisciSaldo.Size = new System.Drawing.Size(54, 20);
-            this.txt_inserisciSaldo.TabIndex = 50;
+            this.txt_posizioneSaldo.BackColor = System.Drawing.Color.SkyBlue;
+            this.txt_posizioneSaldo.Location = new System.Drawing.Point(833, 223);
+            this.txt_posizioneSaldo.Name = "txt_posizioneSaldo";
+            this.txt_posizioneSaldo.Size = new System.Drawing.Size(54, 20);
+            this.txt_posizioneSaldo.TabIndex = 50;
             // 
             // lbl_inserisciNumeroConto
             // 
@@ -439,13 +440,13 @@
             this.lbl_inserisciSaldo.TabIndex = 53;
             this.lbl_inserisciSaldo.Text = "Inserisci la posizione da modificare:";
             // 
-            // txt_inserisciNome
+            // txt_posizioneNome
             // 
-            this.txt_inserisciNome.BackColor = System.Drawing.Color.SkyBlue;
-            this.txt_inserisciNome.Location = new System.Drawing.Point(217, 222);
-            this.txt_inserisciNome.Name = "txt_inserisciNome";
-            this.txt_inserisciNome.Size = new System.Drawing.Size(64, 20);
-            this.txt_inserisciNome.TabIndex = 48;
+            this.txt_posizioneNome.BackColor = System.Drawing.Color.SkyBlue;
+            this.txt_posizioneNome.Location = new System.Drawing.Point(217, 222);
+            this.txt_posizioneNome.Name = "txt_posizioneNome";
+            this.txt_posizioneNome.Size = new System.Drawing.Size(64, 20);
+            this.txt_posizioneNome.TabIndex = 48;
             // 
             // lbl_inserisciNome
             // 
@@ -526,9 +527,9 @@
             this.Controls.Add(this.lbl_inserisciSaldo);
             this.Controls.Add(this.lbl_inserisciNumeroConto);
             this.Controls.Add(this.lbl_inserisciNome);
-            this.Controls.Add(this.txt_inserisciSaldo);
-            this.Controls.Add(this.txt_inserisciNumeroConto);
-            this.Controls.Add(this.txt_inserisciNome);
+            this.Controls.Add(this.txt_posizioneSaldo);
+            this.Controls.Add(this.txt_posizioneNumeroConto);
+            this.Controls.Add(this.txt_posizioneNome);
             this.Controls.Add(this.btn_modficaDati);
             this.Controls.Add(this.lbl_risultato6);
             this.Controls.Add(this.lbl_risultato5);
@@ -602,11 +603,11 @@
         private System.Windows.Forms.Label lbl_risultato5;
         private System.Windows.Forms.Label lbl_risultato6;
         private System.Windows.Forms.Button btn_modficaDati;
-        private System.Windows.Forms.TextBox txt_inserisciNumeroConto;
-        private System.Windows.Forms.TextBox txt_inserisciSaldo;
+        private System.Windows.Forms.TextBox txt_posizioneNumeroConto;
+        private System.Windows.Forms.TextBox txt_posizioneSaldo;
         private System.Windows.Forms.Label lbl_inserisciNumeroConto;
         private System.Windows.Forms.Label lbl_inserisciSaldo;
-        private System.Windows.Forms.TextBox txt_inserisciNome;
+        private System.Windows.Forms.TextBox txt_posizioneNome;
         private System.Windows.Forms.Label lbl_inserisciNome;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txt_nomeInserito;

@@ -41,9 +41,9 @@ namespace ContiCorrenti
             for (int i = 0; i < nome.Length; i++)
             {
                
-                lst_nomi.Items.Add((i + 1) + ". " + nome[i]);
-                lst_nConto.Items.Add((i + 1) + ". " + numeroConto[i]);
-                lst_Saldo.Items.Add((i + 1) + ". " + saldo[i]);
+                lst_nomi.Items.Add((i) + ". " + nome[i]);
+                lst_nConto.Items.Add((i) + ". " + numeroConto[i]);
+                lst_Saldo.Items.Add((i) + ". " + saldo[i]);
 
             }
 
@@ -164,62 +164,60 @@ namespace ContiCorrenti
 
         }
 
-        private void btn_modificaDati_Click(object sender, EventArgs e)
+        private void btn_modficaDati_Click(object sender, EventArgs e)
         {
-            if (txt_inserisciNome.Text == "" ||
+            int posizioneModificata1 = Convert.ToInt32(txt_posizioneNome.Text);
+            int posizioneModificata2 = Convert.ToInt32(txt_posizioneNumeroConto.Text);
+            int posizioneModificata3 = Convert.ToInt32(txt_posizioneSaldo.Text);
+
+            int numeroContoNuovo = Convert.ToInt32(txt_numeroContoInserito.Text);
+            int saldoNuovo = Convert.ToInt32(txt_saldoInserito.Text);
+            string nomeNuovo = txt_nomeInserito.Text;
+
+            if (txt_posizioneNome.Text == "" ||
             txt_nomeInserito.Text == "" ||
-            txt_inserisciNumeroConto.Text == "" ||
+            txt_posizioneNumeroConto.Text == "" ||
             txt_numeroContoInserito.Text == "" ||
-            txt_inserisciSaldo.Text == "" ||
+            txt_posizioneSaldo.Text == "" ||
             txt_saldoInserito.Text == "")
             {
                 MessageBox.Show("Compila tutti i campi prima di procedere!");
             }
-            int posizione = -1;
-
-            for (int i = 0; i < nome.Length; i++)
+            
+            for (int i = 0; i < nome.Length; i ++)
             {
-                if (nome[i] == txt_inserisciNome.Text ||
-                    numeroConto[i].ToString() == txt_inserisciNumeroConto.Text ||
-                    saldo[i].ToString() == txt_inserisciSaldo.Text)
+                if (i == posizioneModificata1)
                 {
-                    posizione = i;
+                    nome[posizioneModificata1] = nomeNuovo;
+                    lst_nomi.Items[posizioneModificata1] = nomeNuovo;
                 }
             }
 
-            if (posizione != -1)
+
+            for (int i = 0; i < saldo.Length; i++)
             {
-                if (txt_nomeInserito.Text != "")
+                if (i == posizioneModificata2)
                 {
-                    nome[posizione] = txt_nomeInserito.Text;
-                }
-
-                if (txt_numeroContoInserito.Text != "")
-                {
-                    numeroConto[posizione] = Convert.ToInt32(txt_numeroContoInserito.Text);
-                }
-
-                if (txt_saldoInserito.Text != "")
-                {
-                    saldo[posizione] = Convert.ToInt32(txt_saldoInserito.Text);
-                }
-
-                lst_nomi.Items.Clear();
-                lst_nConto.Items.Clear();
-                lst_Saldo.Items.Clear();
-
-                for (int i = 0; i < nome.Length; i++)
-                {
-                    lst_nomi.Items.Add(nome[i]);
-                    lst_nConto.Items.Add(numeroConto[i].ToString("D5"));
-                    lst_Saldo.Items.Add(saldo[i]);
+                    saldo[posizioneModificata2] = saldoNuovo;
+                    lst_nomi.Items[posizioneModificata2] = saldoNuovo;
                 }
             }
-            else
+
+            for (int i = 0; i < numeroConto.Length; i++)
             {
-                MessageBox.Show("Cliente non trovato!");
+                if (i == posizioneModificata2)
+                {
+                    numeroConto[posizioneModificata3] = numeroContoNuovo;
+                    lst_nomi.Items[posizioneModificata1] = numeroContoNuovo;
+                }
             }
+
+
+            txt_nomeInserito.Clear();
+            txt_saldoInserito.Clear();
+            txt_numeroContoInserito.Clear();
         }
+    
     }
 
 }
