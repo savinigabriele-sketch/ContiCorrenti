@@ -115,7 +115,7 @@ namespace ContiCorrenti
             lbl_risultato3.Text = "Proprietari di conti in rosso:\n";
             bool trovato = false;
 
-            // Cerca i saldi negativi
+            // CScorro l'array e verifico se il saldo in posizione i è negativo\\
             for (int i = 0; i < saldo.Length; i++)
             {
                 if (saldo[i] < 0)
